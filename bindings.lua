@@ -82,3 +82,10 @@ o.bind("SUPER + SHIFT + PERIOD", "Glimpse: take a moment", glimpse .. "moment")
 
 -- Claude Code: jump to the session that last chimed for input (~/.local/bin/claude-chime).
 o.bind("SUPER + A", "Claude: jump to waiting session", os.getenv("HOME") .. "/.local/bin/claude-chime focus")
+
+-- Dictation keys from before Alt + Space and Right Alt became the defaults.
+-- Remove these lines to give the keys back to applications.
+if o.dictation_installed and o.dictation_installed() then
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
+end

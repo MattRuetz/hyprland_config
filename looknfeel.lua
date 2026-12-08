@@ -16,6 +16,8 @@ hl.config({
     active_opacity = 1.0,
     inactive_opacity = 0.85,
 
+    -- A light blur behind see-through windows: the wallpaper softens but keeps
+    -- its shapes. Raise size (or passes) for a heavier frost.
     blur = {
       enabled = true,
       size = 3,
@@ -30,3 +32,8 @@ o.window("(Alacritty|com.mitchellh.ghostty)", { tag = "-default-opacity", opacit
 -- Scratchpad windows stay opaque and unblurred: layered rendering there is
 -- expensive and the window is on top of everything anyway.
 o.window({ workspace = "special:magic" }, { tag = "-default-opacity", opacity = "1.0 1.0", no_blur = true })
+
+-- Opt another application in to Omarchy's standard transparency.
+-- Find its class with: hyprctl clients
+-- o.transparent_window("my-app")
+-- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.
